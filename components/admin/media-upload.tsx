@@ -7,7 +7,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Upload, X, Loader2, Edit } from "lucide-react"
 import ImageEditor from "./image-editor"
 
-const API_BASE = "https://click-nbit-backend.vercel.app"
+const API_BASE = "https://api.clicknbit.in"
 
 interface MediaUploadProps {
   token: string

@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import MediaUpload from "./media-upload"
 import ContentPreviewModal from "./content-preview-modal"
 
-const API_BASE = "https://click-nbit-backend.vercel.app"
+const API_BASE = "https://api.clicknbit.in"
 
 interface NewsFormProps {
   token: string

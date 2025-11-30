@@ -7,7 +7,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import NewsDetailModal from "./news-detail-modal"
 
-const API_BASE = "https://api.clicknbit.in"
+const API_BASE = "https://click-nbit-backend.vercel.app"
 
 interface News {
   id: string

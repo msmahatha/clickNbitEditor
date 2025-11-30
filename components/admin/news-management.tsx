@@ -8,7 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import NewsForm from "./news-form"
 import NewsList from "./news-list"
 
-const API_BASE = "https://click-nbit-backend.vercel.app"
+const API_BASE = "https://api.clicknbit.in"
 
 interface NewsManagementProps {
   token: string

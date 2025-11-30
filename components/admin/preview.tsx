@@ -39,7 +39,7 @@ export default function Preview({ token }: { token: string }) {
       setLoading(true)
       setError("")
 
-      const newsUrl = new URL("https://click-nbit-backend.vercel.app/api/news/top/single-metric")
+      const newsUrl = new URL("https://api.clicknbit.in/api/news/top/single-metric")
       newsUrl.searchParams.append("metric", metric)
       if (category) newsUrl.searchParams.append("category", category)
 

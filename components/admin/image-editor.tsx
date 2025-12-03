@@ -176,46 +176,64 @@ export default function ImageEditor({ imageUrl, isOpen, onClose, onSave }: Image
 
         const newBox = { ...prev }
 
+        // Calculate based on which handle is being dragged
         switch (resizingHandle) {
           case "top-left":
-            newBox.x = Math.max(0, Math.min(prev.x + dx, prev.x + prev.width - 50))
-            newBox.y = Math.max(0, Math.min(prev.y + dy, prev.y + prev.height - 50))
-            newBox.width = prev.width - (newBox.x - prev.x)
-            newBox.height = prev.height - (newBox.y - prev.y)
-
             if (aspectRatio) {
+              // For fixed aspect ratio, adjust both dimensions proportionally
+              const ratioChange = Math.min(dx, dy)
+              
+              newBox.width = Math.max(50, Math.min(prev.width - ratioChange, prev.x + prev.width))
               newBox.height = newBox.width / aspectRatio
+              newBox.x = prev.x + (prev.width - newBox.width)
+              newBox.y = prev.y + (prev.height - newBox.height)
+            } else {
+              newBox.x = Math.max(0, Math.min(prev.x + dx, prev.x + prev.width - 50))
+              newBox.y = Math.max(0, Math.min(prev.y + dy, prev.y + prev.height - 50))
+              newBox.width = prev.width - (newBox.x - prev.x)
+              newBox.height = prev.height - (newBox.y - prev.y)
             }
             break
+            
           case "top-right":
-            newBox.y = Math.max(0, Math.min(prev.y + dy, prev.y + prev.height - 50))
-            newBox.width = Math.max(50, Math.min(prev.width + dx, image.width - prev.x))
-            newBox.height = prev.height - (newBox.y - prev.y)
-
             if (aspectRatio) {
+              newBox.width = Math.max(50, Math.min(prev.width + dx, image.width - prev.x))
               newBox.height = newBox.width / aspectRatio
+              newBox.y = prev.y + (prev.height - newBox.height)
+            } else {
+              newBox.y = Math.max(0, Math.min(prev.y + dy, prev.y + prev.height - 50))
+              newBox.width = Math.max(50, Math.min(prev.width + dx, image.width - prev.x))
+              newBox.height = prev.height - (newBox.y - prev.y)
             }
             break
+            
           case "bottom-left":
-            newBox.x = Math.max(0, Math.min(prev.x + dx, prev.x + prev.width - 50))
-            newBox.width = prev.width - (newBox.x - prev.x)
-            newBox.height = Math.max(50, Math.min(prev.height + dy, image.height - prev.y))
-
             if (aspectRatio) {
+              newBox.width = Math.max(50, Math.min(prev.width - dx, prev.x + prev.width))
               newBox.height = newBox.width / aspectRatio
+              newBox.x = prev.x + (prev.width - newBox.width)
+            } else {
+              newBox.x = Math.max(0, Math.min(prev.x + dx, prev.x + prev.width - 50))
+              newBox.width = prev.width - (newBox.x - prev.x)
+              newBox.height = Math.max(50, Math.min(prev.height + dy, image.height - prev.y))
             }
             break
+            
           case "bottom-right":
-            newBox.width = Math.max(50, Math.min(prev.width + dx, image.width - prev.x))
-            newBox.height = Math.max(50, Math.min(prev.height + dy, image.height - prev.y))
-
             if (aspectRatio) {
+              newBox.width = Math.max(50, Math.min(prev.width + dx, image.width - prev.x))
               newBox.height = newBox.width / aspectRatio
+            } else {
+              newBox.width = Math.max(50, Math.min(prev.width + dx, image.width - prev.x))
+              newBox.height = Math.max(50, Math.min(prev.height + dy, image.height - prev.y))
             }
             break
         }
 
         // Ensure crop box stays within image bounds
+        newBox.x = Math.max(0, Math.min(newBox.x, image.width - newBox.width))
+        newBox.y = Math.max(0, Math.min(newBox.y, image.height - newBox.height))
+        
         if (newBox.x + newBox.width > image.width) newBox.width = image.width - newBox.x
         if (newBox.y + newBox.height > image.height) newBox.height = image.height - newBox.y
 
@@ -265,16 +283,54 @@ export default function ImageEditor({ imageUrl, isOpen, onClose, onSave }: Image
 
     if (mode === "original") {
       const originalRatio = image.width / image.height
-      setCropBox((prev) => ({
-        ...prev,
-        height: prev.width / originalRatio,
-      }))
+      // Maintain the center point while changing aspect ratio
+      const centerX = cropBox.x + cropBox.width / 2
+      const centerY = cropBox.y + cropBox.height / 2
+      
+      // Adjust width or height to maintain ratio
+      const newWidth = cropBox.width
+      const newHeight = newWidth / originalRatio
+      
+      // If new height exceeds image bounds, adjust width instead
+      const finalHeight = Math.min(newHeight, image.height)
+      const finalWidth = finalHeight * originalRatio
+      
+      // Calculate new position to maintain center
+      const newX = Math.max(0, Math.min(centerX - finalWidth / 2, image.width - finalWidth))
+      const newY = Math.max(0, Math.min(centerY - finalHeight / 2, image.height - finalHeight))
+      
+      setCropBox({
+        x: newX,
+        y: newY,
+        width: finalWidth,
+        height: finalHeight,
+      })
     } else if (mode === "9:16") {
-      setCropBox((prev) => ({
-        ...prev,
-        height: prev.width * (16 / 9),
-      }))
+      const ratio = 9 / 16
+      // Maintain the center point while changing aspect ratio
+      const centerX = cropBox.x + cropBox.width / 2
+      const centerY = cropBox.y + cropBox.height / 2
+      
+      // Try to maintain current width, adjust height to match 9:16
+      const newWidth = cropBox.width
+      const newHeight = newWidth / ratio
+      
+      // If new height exceeds image bounds, adjust width instead
+      const finalHeight = Math.min(newHeight, image.height)
+      const finalWidth = finalHeight * ratio
+      
+      // Calculate new position to maintain center
+      const newX = Math.max(0, Math.min(centerX - finalWidth / 2, image.width - finalWidth))
+      const newY = Math.max(0, Math.min(centerY - finalHeight / 2, image.height - finalHeight))
+      
+      setCropBox({
+        x: newX,
+        y: newY,
+        width: finalWidth,
+        height: finalHeight,
+      })
     }
+    // For "free" mode, we don't need to do anything - just set the mode
   }
 
   const handleSave = () => {

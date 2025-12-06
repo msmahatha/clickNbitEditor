@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+// Removed the missing Label import to prevent compile errors
 import { Textarea } from "@/components/ui/textarea"
-import { Bell, Loader2 } from "lucide-react" // Added Icons
+import { Bell, Loader2 } from "lucide-react"
 import NewsDetailModal from "./news-detail-modal"
 
 const API_BASE = "https://api.clicknbit.in"
@@ -49,7 +49,8 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   const [notifyData, setNotifyData] = useState({
     news_id: "",
     title: "",
-    short_description: ""
+    short_description: "",
+    content_url: "" // Added content_url to state
   })
 
   const limit = 10
@@ -93,18 +94,23 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   // --- Notification Handlers ---
   const handleNotifyClick = (e: React.MouseEvent, item: News) => {
     e.stopPropagation() // Prevent opening the detail modal
+    
+    // Pre-fill the form with data from the clicked news item
     setNotifyData({
       news_id: item.id,
-      title: item.title, // Pre-fill with current title
-      short_description: item.short_description // Pre-fill with current desc
+      title: item.title, 
+      short_description: item.short_description,
+      // We construct a default URL. Change 'https://clicknbit.in/news/' to your actual frontend path
+      content_url: `https://clicknbit.in/news/${item.id}` 
     })
+    
     setIsNotifyOpen(true)
   }
 
   const closeNotifyModal = () => {
     setIsNotifyOpen(false)
     setSendingNotify(false)
-    setNotifyData({ news_id: "", title: "", short_description: "" })
+    setNotifyData({ news_id: "", title: "", short_description: "", content_url: "" })
   }
 
   const sendNotification = async () => {
@@ -118,7 +124,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
           "Authorization": `Bearer ${token}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(notifyData)
+        body: JSON.stringify(notifyData) // content_url is now included here
       })
 
       if (!response.ok) {
@@ -138,7 +144,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   }
 
   const handleDelete = () => {
-    // Re-fetch logic (duplicated from original for brevity)
+    // Re-fetch logic
     const fetchNews = async () => {
       try {
         setLoading(true)
@@ -214,7 +220,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                       </div>
                     </div>
                     <div className="text-right space-y-1">
-                      {/* --- Added Notification Button Here --- */}
+                      {/* --- Notification Button --- */}
                       <div className="flex justify-end mb-2">
                          <Button 
                            variant="outline" 
@@ -298,8 +304,14 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              {/* Title Field */}
               <div className="space-y-2">
-                <Label htmlFor="notify-title">Title</Label>
+                <label 
+                  htmlFor="notify-title" 
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Title
+                </label>
                 <Input 
                   id="notify-title" 
                   value={notifyData.title}
@@ -307,8 +319,15 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                   placeholder="Notification Title"
                 />
               </div>
+
+              {/* Description Field */}
               <div className="space-y-2">
-                <Label htmlFor="notify-desc">Short Description</Label>
+                <label 
+                  htmlFor="notify-desc" 
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Short Description
+                </label>
                 <Textarea 
                   id="notify-desc" 
                   value={notifyData.short_description}
@@ -318,6 +337,22 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                 />
               </div>
               
+              {/* Content URL Field */}
+              <div className="space-y-2">
+                <label 
+                  htmlFor="notify-url" 
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Content URL
+                </label>
+                <Input 
+                  id="notify-url" 
+                  value={notifyData.content_url}
+                  onChange={(e) => setNotifyData({...notifyData, content_url: e.target.value})}
+                  placeholder="https://..."
+                />
+              </div>
+
               <div className="flex justify-end gap-3 mt-4">
                 <Button 
                   variant="outline" 

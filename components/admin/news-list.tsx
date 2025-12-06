@@ -5,6 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { Bell, Loader2 } from "lucide-react" // Added Icons
 import NewsDetailModal from "./news-detail-modal"
 
 const API_BASE = "https://api.clicknbit.in"
@@ -38,6 +42,16 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
   const [selectedNewsId, setSelectedNewsId] = useState<string | null>(null)
+  
+  // --- Notification State ---
+  const [isNotifyOpen, setIsNotifyOpen] = useState(false)
+  const [sendingNotify, setSendingNotify] = useState(false)
+  const [notifyData, setNotifyData] = useState({
+    news_id: "",
+    title: "",
+    short_description: ""
+  })
+
   const limit = 10
 
   useEffect(() => {
@@ -76,8 +90,55 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
     setSelectedNewsId(newsId)
   }
 
+  // --- Notification Handlers ---
+  const handleNotifyClick = (e: React.MouseEvent, item: News) => {
+    e.stopPropagation() // Prevent opening the detail modal
+    setNotifyData({
+      news_id: item.id,
+      title: item.title, // Pre-fill with current title
+      short_description: item.short_description // Pre-fill with current desc
+    })
+    setIsNotifyOpen(true)
+  }
+
+  const closeNotifyModal = () => {
+    setIsNotifyOpen(false)
+    setSendingNotify(false)
+    setNotifyData({ news_id: "", title: "", short_description: "" })
+  }
+
+  const sendNotification = async () => {
+    if (!notifyData.title || !notifyData.short_description) return;
+
+    try {
+      setSendingNotify(true)
+      const response = await fetch(`${API_BASE}/api/news/send-notification`, {
+        method: "POST",
+        headers: { 
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(notifyData)
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Failed to send notification")
+      }
+
+      // Success
+      alert("Notification sent successfully!")
+      closeNotifyModal()
+
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to send notification")
+    } finally {
+      setSendingNotify(false)
+    }
+  }
+
   const handleDelete = () => {
-    // Refetch the news list
+    // Re-fetch logic (duplicated from original for brevity)
     const fetchNews = async () => {
       try {
         setLoading(true)
@@ -86,17 +147,11 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
           limit: limit.toString(),
           ...(searchQuery && { search: searchQuery }),
         })
-
         const response = await fetch(`${API_BASE}/api/news?${query}`, {
           headers: { Authorization: `Bearer ${token}` },
         })
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch news")
-        }
-
+        if (!response.ok) throw new Error("Failed to fetch news")
         const data = await response.json()
-
         setNews(Array.isArray(data.data) ? data.data : [])
         setTotal(data.pagination?.total_items || 0)
       } catch (err) {
@@ -105,7 +160,6 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
         setLoading(false)
       }
     }
-
     fetchNews()
   }
 
@@ -121,7 +175,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 relative">
       {error && (
         <Alert variant="destructive">
           <AlertDescription>{error}</AlertDescription>
@@ -160,6 +214,18 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                       </div>
                     </div>
                     <div className="text-right space-y-1">
+                      {/* --- Added Notification Button Here --- */}
+                      <div className="flex justify-end mb-2">
+                         <Button 
+                           variant="outline" 
+                           size="sm" 
+                           className="h-7 px-2 text-xs gap-1"
+                           onClick={(e) => handleNotifyClick(e, item)}
+                         >
+                            <Bell className="h-3 w-3" /> Notify
+                         </Button>
+                      </div>
+
                       <div className="flex gap-4 justify-end text-xs">
                         <div>
                           <p className="text-muted-foreground">Views</p>
@@ -219,6 +285,63 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
           onEdit={onEdit}
           onDelete={handleDelete}
         />
+      )}
+
+      {/* --- Notification Form Modal (Overlay) --- */}
+      {isNotifyOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-in fade-in duration-200">
+          <Card className="w-full max-w-md bg-background shadow-lg relative">
+            <CardHeader>
+              <CardTitle>Send Notification</CardTitle>
+              <CardDescription>
+                Customize the push notification details.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="notify-title">Title</Label>
+                <Input 
+                  id="notify-title" 
+                  value={notifyData.title}
+                  onChange={(e) => setNotifyData({...notifyData, title: e.target.value})}
+                  placeholder="Notification Title"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="notify-desc">Short Description</Label>
+                <Textarea 
+                  id="notify-desc" 
+                  value={notifyData.short_description}
+                  onChange={(e) => setNotifyData({...notifyData, short_description: e.target.value})}
+                  placeholder="Notification body text..."
+                  rows={3}
+                />
+              </div>
+              
+              <div className="flex justify-end gap-3 mt-4">
+                <Button 
+                  variant="outline" 
+                  onClick={closeNotifyModal}
+                  disabled={sendingNotify}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={sendNotification} 
+                  disabled={sendingNotify || !notifyData.title}
+                >
+                  {sendingNotify ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    "Send"
+                  )}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       )}
     </div>
   )

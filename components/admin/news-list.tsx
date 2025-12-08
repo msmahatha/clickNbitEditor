@@ -7,8 +7,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Bell, Loader2 } from "lucide-react" // Added Icons
+import { Bell, Loader2, CheckCircle2, XCircle } from "lucide-react" 
 import NewsDetailModal from "./news-detail-modal"
 
 const API_BASE = "https://api.clicknbit.in"
@@ -21,6 +20,7 @@ interface News {
   is_active: boolean
   is_featured: boolean
   is_breaking: boolean
+  is_notified: boolean 
   priority_score: number
   created_at: string
   view_count: string
@@ -42,14 +42,14 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
   const [selectedNewsId, setSelectedNewsId] = useState<string | null>(null)
-  
+   
   // --- Notification State ---
   const [isNotifyOpen, setIsNotifyOpen] = useState(false)
   const [sendingNotify, setSendingNotify] = useState(false)
   const [notifyData, setNotifyData] = useState({
     news_id: "",
-    title: "",
-    short_description: ""
+    title: ""
+    // Removed short_description
   })
 
   const limit = 10
@@ -92,11 +92,10 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
 
   // --- Notification Handlers ---
   const handleNotifyClick = (e: React.MouseEvent, item: News) => {
-    e.stopPropagation() // Prevent opening the detail modal
+    e.stopPropagation() 
     setNotifyData({
       news_id: item.id,
-      title: item.title, // Pre-fill with current title
-      short_description: item.short_description // Pre-fill with current desc
+      title: item.title
     })
     setIsNotifyOpen(true)
   }
@@ -104,11 +103,12 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   const closeNotifyModal = () => {
     setIsNotifyOpen(false)
     setSendingNotify(false)
-    setNotifyData({ news_id: "", title: "", short_description: "" })
+    setNotifyData({ news_id: "", title: "" })
   }
 
   const sendNotification = async () => {
-    if (!notifyData.title || !notifyData.short_description) return;
+    // Validation check removed for description
+    if (!notifyData.title) return;
 
     try {
       setSendingNotify(true)
@@ -118,7 +118,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
           "Authorization": `Bearer ${token}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(notifyData)
+        body: JSON.stringify(notifyData) // Only sends news_id and title now
       })
 
       if (!response.ok) {
@@ -128,6 +128,14 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
 
       // Success
       alert("Notification sent successfully!")
+      
+      // Update local state to reflect that this item is now notified (showing green tick immediately)
+      setNews((prevNews) => 
+        prevNews.map((item) => 
+          item.id === notifyData.news_id ? { ...item, is_notified: true } : item
+        )
+      )
+
       closeNotifyModal()
 
     } catch (err) {
@@ -138,7 +146,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   }
 
   const handleDelete = () => {
-    // Re-fetch logic (duplicated from original for brevity)
+    // Re-fetch logic
     const fetchNews = async () => {
       try {
         setLoading(true)
@@ -214,8 +222,9 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                       </div>
                     </div>
                     <div className="text-right space-y-1">
-                      {/* --- Added Notification Button Here --- */}
-                      <div className="flex justify-end mb-2">
+                      
+                      {/* --- Notification Section --- */}
+                      <div className="flex justify-end items-center gap-2 mb-2">
                          <Button 
                            variant="outline" 
                            size="sm" 
@@ -224,6 +233,16 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                          >
                             <Bell className="h-3 w-3" /> Notify
                          </Button>
+
+                         {item.is_notified ? (
+                           <div title="Notification Sent">
+                             <CheckCircle2 className="h-5 w-5 text-green-600" />
+                           </div>
+                         ) : (
+                           <div title="Not Notified">
+                             <XCircle className="h-5 w-5 text-red-500 opacity-60" />
+                           </div>
+                         )}
                       </div>
 
                       <div className="flex gap-4 justify-end text-xs">
@@ -294,7 +313,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
             <CardHeader>
               <CardTitle>Send Notification</CardTitle>
               <CardDescription>
-                Customize the push notification details.
+                Confirm the title for the push notification.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -307,17 +326,9 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                   placeholder="Notification Title"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="notify-desc">Short Description</Label>
-                <Textarea 
-                  id="notify-desc" 
-                  value={notifyData.short_description}
-                  onChange={(e) => setNotifyData({...notifyData, short_description: e.target.value})}
-                  placeholder="Notification body text..."
-                  rows={3}
-                />
-              </div>
               
+              {/* Short Description Field Removed */}
+               
               <div className="flex justify-end gap-3 mt-4">
                 <Button 
                   variant="outline" 

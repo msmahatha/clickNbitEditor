@@ -12,7 +12,7 @@ interface NewsItem {
   short_description: string
   content_url?: string
   content_type?: string
-  category: string
+  category: string[]
   tags: string[]
   is_featured: boolean
   is_breaking: boolean
@@ -27,7 +27,7 @@ export default function Preview({ token }: { token: string }) {
   const [items, setItems] = useState<NewsItem[]>([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [metric, setMetric] = useState("views")
-  const [category, setCategory] = useState("")
+  const [categories, setCategories] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [dummyLikes, setDummyLikes] = useState<Record<string, number>>({})
@@ -41,7 +41,7 @@ export default function Preview({ token }: { token: string }) {
 
       const newsUrl = new URL("https://api.clicknbit.in/api/news/top/single-metric")
       newsUrl.searchParams.append("metric", metric)
-      if (category) newsUrl.searchParams.append("category", category)
+      if (categories.length) categories.forEach((c) => newsUrl.searchParams.append("category[]", c))
 
       const newsRes = await fetch(newsUrl.toString(), {
         headers: { Authorization: `Bearer ${token}` },
@@ -51,7 +51,12 @@ export default function Preview({ token }: { token: string }) {
       const newsData = await newsRes.json()
 
       const news = newsData.data || []
-      setItems(news)
+      // normalize category to array
+      const normalized = news.map((n: any) => ({
+        ...n,
+        category: Array.isArray(n.category) ? n.category : n.category ? [n.category] : [],
+      }))
+      setItems(normalized)
       setCurrentIndex(0)
 
       const likes: Record<string, number> = {}
@@ -77,7 +82,7 @@ export default function Preview({ token }: { token: string }) {
 
   useEffect(() => {
     fetchData()
-  }, [metric, category, token])
+  }, [metric, categories, token])
 
   const handleNext = () => {
     if (currentIndex < items.length - 1) {
@@ -146,13 +151,15 @@ export default function Preview({ token }: { token: string }) {
           </div>
 
           <div className="flex gap-2">
-            <label className="text-sm font-medium text-muted-foreground">Category:</label>
+            <label className="text-sm font-medium text-muted-foreground">Categories:</label>
             <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              multiple
+              value={categories}
+              onChange={(e) =>
+                setCategories(Array.from(e.target.selectedOptions).map((o) => o.value))
+              }
               className="px-3 py-1 rounded border bg-background text-foreground text-sm"
             >
-              <option value="">All Categories</option>
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
                   {cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -280,7 +287,7 @@ function NewsReel({
 
         <div className="absolute top-4 right-4">
           <span className="bg-primary/80 text-primary-foreground px-3 py-1 rounded-full text-xs font-medium">
-            {item.category}
+            {Array.isArray(item.category) ? item.category.join(", ") : item.category}
           </span>
         </div>
       </div>

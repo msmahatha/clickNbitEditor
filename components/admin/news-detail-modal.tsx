@@ -17,7 +17,7 @@ interface NewsDetail {
   content_url: string
   content_type: string
   redirect_url: string
-  category: string
+  category: string[]
   tags: string[]
   is_active: boolean
   is_featured: boolean
@@ -63,7 +63,11 @@ export default function NewsDetailModal({ newsId, token, onClose, onEdit, onDele
         if (!response.ok) throw new Error("Failed to fetch news details")
 
         const data = await response.json()
-        setNews(data.data)
+        const d = data.data || {}
+        setNews({
+          ...d,
+          category: Array.isArray(d.category) ? d.category : d.category ? [d.category] : [],
+        })
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load news details")
       } finally {
@@ -181,7 +185,13 @@ export default function NewsDetailModal({ newsId, token, onClose, onEdit, onDele
                 <h2 className="text-2xl font-bold">{news.title}</h2>
                 <p className="text-muted-foreground">{news.short_description}</p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge variant="outline">{news.category}</Badge>
+                  {Array.isArray(news.category) ? (
+                    news.category.map((c) => (
+                      <Badge key={c} variant="outline">{c}</Badge>
+                    ))
+                  ) : (
+                    <Badge variant="outline">{news.category}</Badge>
+                  )}
                   {news.content_type && <Badge variant="outline">{news.content_type.toUpperCase()}</Badge>}
                   {news.is_featured && <Badge className="bg-purple-500">Featured</Badge>}
                   {news.is_breaking && <Badge className="bg-red-500">Breaking</Badge>}

@@ -2031,7 +2031,7 @@ interface NewsFormProps {
     content_type: string
     redirect_url: string
     tags: string[]
-    category: string
+    category: string[]
     latitude: string
     longitude: string
     is_active: boolean
@@ -2085,7 +2085,11 @@ export default function NewsForm({
     content_type: editNews?.content_type || "text",
     redirect_url: editNews?.redirect_url || "",
     tags: editNews?.tags?.join(", ") || "",
-    category: editNews?.category || "",
+    category: Array.isArray(editNews?.category)
+      ? editNews!.category
+      : editNews?.category
+      ? [editNews.category]
+      : [],
     latitude: editNews?.latitude || "",
     longitude: editNews?.longitude || "",
     is_active: editNews?.is_active ?? true,
@@ -2130,7 +2134,7 @@ export default function NewsForm({
               content_type: draft.content_type || "text",
               redirect_url: draft.redirect_url || "",
               tags: Array.isArray(draft.tags) ? draft.tags.join(", ") : "",
-              category: draft.category || "",
+              category: Array.isArray(draft.category) ? draft.category : draft.category ? [draft.category] : [],
               latitude: draft.latitude || "",
               longitude: draft.longitude || "",
               is_active: draft.is_active ?? true,
@@ -2305,7 +2309,7 @@ export default function NewsForm({
         content_type: editNews.content_type,
         redirect_url: editNews.redirect_url,
         tags: editNews.tags.join(", "),
-        category: editNews.category,
+        category: Array.isArray(editNews.category) ? editNews.category : editNews.category ? [editNews.category] : [],
         latitude: editNews.latitude,
         longitude: editNews.longitude,
         is_active: editNews.is_active,
@@ -2376,6 +2380,10 @@ export default function NewsForm({
 
       if ((formData.content_type === "image" || formData.content_type === "video") && !formData.content_url) {
         throw new Error("Media is required")
+      }
+
+      if (!formData.category || (Array.isArray(formData.category) && formData.category.length === 0)) {
+        throw new Error("Category is required")
       }
 
       let geoPoint = null
@@ -2508,14 +2516,19 @@ export default function NewsForm({
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium">Category *</label>
+          <label className="text-sm font-medium">Categories *</label>
           <select
+            multiple
             value={formData.category}
-            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                category: Array.from(e.target.selectedOptions).map((o) => o.value),
+              })
+            }
             className="w-full px-3 py-2 border rounded-md bg-background"
             required
           >
-            <option value="">Select a category</option>
             {categories
               .filter((cat) => cat?.category_name)
               .map((cat) => (

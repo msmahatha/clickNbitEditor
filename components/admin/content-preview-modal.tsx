@@ -15,7 +15,7 @@ interface NewsPreviewData {
   short_description: string
   content_url: string
   content_type: string
-  category: string
+  category: string[]
   is_breaking: boolean
   is_featured: boolean
 }
@@ -185,7 +185,7 @@ function NewsPreview({
 
             {/* Category Badge */}
             <span className="bg-black/70 px-3 py-1 rounded-full text-xs text-white">
-              {data.category}
+              {Array.isArray(data.category) ? data.category.join(", ") : data.category}
             </span>
           </div>
         }

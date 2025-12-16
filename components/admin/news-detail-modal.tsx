@@ -22,6 +22,7 @@ interface NewsDetail {
   is_active: boolean
   is_featured: boolean
   is_breaking: boolean
+  fullscreen?: boolean
   priority_score: string
   created_at: string
   author_name: string
@@ -195,6 +196,7 @@ export default function NewsDetailModal({ newsId, token, onClose, onEdit, onDele
                   {news.content_type && <Badge variant="outline">{news.content_type.toUpperCase()}</Badge>}
                   {news.is_featured && <Badge className="bg-purple-500">Featured</Badge>}
                   {news.is_breaking && <Badge className="bg-red-500">Breaking</Badge>}
+                  {news.fullscreen && <Badge className="bg-blue-500">Fullscreen</Badge>}
                   {news.is_active && <Badge className="bg-green-500">Active</Badge>}
                 </div>
               </div>

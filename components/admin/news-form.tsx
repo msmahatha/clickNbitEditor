@@ -2038,6 +2038,7 @@ interface NewsFormProps {
     is_featured: boolean
     is_breaking: boolean
     priority_score: number
+    fullscreen?: boolean
   } | null
   titleMaxLength?: number
   shortDescriptionMaxLength?: number
@@ -2076,6 +2077,7 @@ export default function NewsForm({
   const [warning, setWarning] = useState("")
   const [isLoadingDraft, setIsLoadingDraft] = useState(true)
   const [draftRestored, setDraftRestored] = useState(false)
+  const [isRestoringDraft, setIsRestoringDraft] = useState(false)
   const [formData, setFormData] = useState({
     type_id: editNews?.type_id.toString() || "",
     title: editNews?.title || "",
@@ -2096,6 +2098,7 @@ export default function NewsForm({
     is_featured: editNews?.is_featured ?? false,
     is_breaking: editNews?.is_breaking ?? false,
     priority_score: editNews?.priority_score || 0,
+    fullscreen: editNews?.fullscreen ?? false,
   })
   const [showPreview, setShowPreview] = useState(false)
   const [initialContentTypeSet, setInitialContentTypeSet] = useState(false)
@@ -2125,6 +2128,7 @@ export default function NewsForm({
 
           if (draft && draft.title) {
             console.log("[v0] Restoring draft to form")
+            setIsRestoringDraft(true)
             setFormData({
               type_id: draft.type_id?.toString() || "",
               title: draft.title || "",
@@ -2141,7 +2145,9 @@ export default function NewsForm({
               is_featured: draft.is_featured ?? false,
               is_breaking: draft.is_breaking ?? false,
               priority_score: draft.priority_score || 0,
+              fullscreen: draft.fullscreen ?? false,
             })
+            setIsRestoringDraft(false)
             setDraftRestored(true)
             console.log("[v0] Draft restored successfully")
           } else {
@@ -2230,6 +2236,7 @@ export default function NewsForm({
         is_featured: data.is_featured,
         is_breaking: data.is_breaking,
         priority_score: Number.parseFloat(data.priority_score.toString()) || 0,
+        fullscreen: data.fullscreen,
       }
 
       console.log("[v0] Checking if draft exists...")
@@ -2280,8 +2287,8 @@ export default function NewsForm({
   }
 
   useEffect(() => {
-    if (isLoadingDraft || editNews) {
-      console.log("[v0] Skipping autosave setup - isLoadingDraft:", isLoadingDraft, "editNews:", !!editNews)
+    if (isLoadingDraft || editNews || draftRestored) {
+      console.log("[v0] Skipping autosave setup - isLoadingDraft:", isLoadingDraft, "editNews:", !!editNews, "draftRestored:", draftRestored)
       return
     }
 
@@ -2719,6 +2726,15 @@ export default function NewsForm({
           />
           <span className="text-sm">Breaking</span>
         </label>
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={formData.fullscreen}
+            onChange={(e) => setFormData({ ...formData, fullscreen: e.target.checked })}
+            className="rounded"
+          />
+          <span className="text-sm">Fullscreen</span>
+        </label>
         <div className="space-y-2">
           <label className="text-sm font-medium">Priority</label>
           <Input
@@ -2753,6 +2769,7 @@ export default function NewsForm({
           category: formData.category,
           is_breaking: formData.is_breaking,
           is_featured: formData.is_featured,
+          fullscreen: formData.fullscreen,
         }}
       />
     </form>

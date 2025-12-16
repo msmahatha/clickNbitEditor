@@ -16,6 +16,7 @@ interface NewsItem {
   tags: string[]
   is_featured: boolean
   is_breaking: boolean
+  fullscreen?: boolean
   created_at: string
   view_count: string
 }
@@ -282,6 +283,9 @@ function NewsReel({
           )}
           {item.is_featured && (
             <span className="bg-yellow-500 text-black px-3 py-1 rounded-full text-xs font-bold">FEATURED</span>
+          )}
+          {item.fullscreen && (
+            <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">FULLSCREEN</span>
           )}
         </div>
 

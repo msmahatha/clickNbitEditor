@@ -18,6 +18,7 @@ interface NewsPreviewData {
   category: string[]
   is_breaking: boolean
   is_featured: boolean
+  fullscreen?: boolean
 }
 
 interface AdPreviewData {
@@ -179,6 +180,11 @@ function NewsPreview({
               {data.is_featured && (
                 <span className="bg-yellow-400 text-black px-3 py-1 rounded-full text-xs font-bold">
                   FEATURED
+                </span>
+              )}
+              {data.fullscreen && (
+                <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">
+                  FULLSCREEN
                 </span>
               )}
             </div>

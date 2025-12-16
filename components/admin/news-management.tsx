@@ -168,6 +168,7 @@ export default function NewsManagement({ token }: NewsManagementProps) {
         is_featured: newsData.is_featured,
         is_breaking: newsData.is_breaking,
         priority_score: Number.parseFloat(newsData.priority_score),
+        fullscreen: newsData.fullscreen,
       })
       setShowForm(true)
       setError("")

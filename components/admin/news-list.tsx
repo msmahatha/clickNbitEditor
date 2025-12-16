@@ -20,6 +20,7 @@ interface News {
   is_active: boolean
   is_featured: boolean
   is_breaking: boolean
+  fullscreen?: boolean
   is_notified: boolean 
   priority_score: number
   created_at: string
@@ -234,6 +235,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                       )}
                         {item.is_featured && <Badge className="text-xs bg-purple-500">Featured</Badge>}
                         {item.is_breaking && <Badge className="text-xs bg-red-500">Breaking</Badge>}
+                        {item.fullscreen && <Badge className="text-xs bg-blue-500">Fullscreen</Badge>}
                         {item.is_active && <Badge className="text-xs bg-green-500">Active</Badge>}
                       </div>
                     </div>

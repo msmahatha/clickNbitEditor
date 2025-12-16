@@ -2293,8 +2293,8 @@ export default function NewsForm({
   }
 
   useEffect(() => {
-    if (isLoadingDraft || editNews || draftRestored) {
-      console.log("[v0] Skipping autosave setup - isLoadingDraft:", isLoadingDraft, "editNews:", !!editNews, "draftRestored:", draftRestored)
+    if (isLoadingDraft || editNews || isRestoringDraft) {
+      console.log("[v0] Skipping autosave setup - isLoadingDraft:", isLoadingDraft, "editNews:", !!editNews, "isRestoringDraft:", isRestoringDraft)
       return
     }
 
@@ -2329,6 +2329,7 @@ export default function NewsForm({
         is_featured: editNews.is_featured,
         is_breaking: editNews.is_breaking,
         priority_score: editNews.priority_score,
+        fullscreen: editNews.fullscreen ?? false,
       })
     }
   }, [editNews])

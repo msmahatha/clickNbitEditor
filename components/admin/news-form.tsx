@@ -2249,10 +2249,18 @@ export default function NewsForm({
       console.log("[v0] Full check data:", checkData)
 
       const draftRecord = checkData?.data?.[0] || checkData
-      const draftExists = !!draftRecord
+      let draftExists = false
+      if (draftRecord && typeof draftRecord === 'object' && !Array.isArray(draftRecord)) {
+        if (draftRecord.data && Array.isArray(draftRecord.data)) {
+          draftExists = draftRecord.data.length > 0
+        } else {
+          // It's the draft object directly
+          draftExists = true
+        }
+      }
       console.log(
         "[v0] Draft exists:",
-        !!draftExists,
+        draftExists,
         "- draftRecord:",
         draftRecord,
       )

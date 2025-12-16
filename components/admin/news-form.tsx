@@ -2126,7 +2126,7 @@ export default function NewsForm({
           const draft = data?.data?.[0] || data
           console.log("[v0] Extracted draft:", draft)
 
-          if (draft && draft.title) {
+          if (draft) {
             console.log("[v0] Restoring draft to form")
             setIsRestoringDraft(true)
             setFormData({
@@ -2151,7 +2151,7 @@ export default function NewsForm({
             setDraftRestored(true)
             console.log("[v0] Draft restored successfully")
           } else {
-            console.log("[v0] No draft to restore (empty or no title)")
+            console.log("[v0] No draft to restore")
           }
         }
       } catch (err) {

@@ -2249,14 +2249,12 @@ export default function NewsForm({
       console.log("[v0] Full check data:", checkData)
 
       const draftRecord = checkData?.data?.[0] || checkData
-      const draftExists = draftRecord?.news_id || draftRecord?.admin_id
+      const draftExists = !!draftRecord
       console.log(
         "[v0] Draft exists:",
         !!draftExists,
-        "- news_id:",
-        draftRecord?.news_id,
-        "admin_id:",
-        draftRecord?.admin_id,
+        "- draftRecord:",
+        draftRecord,
       )
 
       const method = draftExists ? "PATCH" : "POST"

@@ -3,11 +3,10 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import NewsManagement from "./news-management"
-import AdvertisementsManagement from "./advertisements-management"
 import SettingsManagement from "./settings-management"
 import DashboardOverview from "./dashboard-overview"
 
-type TabType = "overview" | "news" | "ads" | "settings"
+type TabType = "overview" | "news" | "settings"
 
 interface DashboardProps {
   token: string
@@ -20,7 +19,6 @@ export default function AdminDashboard({ token, onLogout }: DashboardProps) {
   const tabs: { id: TabType; label: string }[] = [
     { id: "overview", label: "Overview" },
     { id: "news", label: "News" },
-    { id: "ads", label: "Advertisements" },
     { id: "settings", label: "Settings" },
   ]
 
@@ -31,7 +29,7 @@ export default function AdminDashboard({ token, onLogout }: DashboardProps) {
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold">News Admin Panel</h1>
-            <p className="text-sm text-muted-foreground">Manage your news and advertisements</p>
+            <p className="text-sm text-muted-foreground">Manage your news</p>
           </div>
           <Button variant="outline" onClick={onLogout}>
             Logout
@@ -62,7 +60,6 @@ export default function AdminDashboard({ token, onLogout }: DashboardProps) {
       <main className="max-w-7xl mx-auto px-4 py-8">
         {activeTab === "overview" && <DashboardOverview token={token} />}
         {activeTab === "news" && <NewsManagement token={token} />}
-        {activeTab === "ads" && <AdvertisementsManagement token={token} />}
         {activeTab === "settings" && <SettingsManagement token={token} />}
       </main>
     </div>

@@ -18,7 +18,6 @@ interface NewsPreviewData {
   category: string[]
   is_breaking: boolean
   is_featured: boolean
-  fullscreen?: boolean
 }
 
 interface AdPreviewData {
@@ -182,16 +181,11 @@ function NewsPreview({
                   FEATURED
                 </span>
               )}
-              {data.fullscreen && (
-                <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold">
-                  FULLSCREEN
-                </span>
-              )}
             </div>
 
             {/* Category Badge */}
             <span className="bg-black/70 px-3 py-1 rounded-full text-xs text-white">
-              {Array.isArray(data.category) ? data.category.join(", ") : data.category}
+              {Array.isArray(data.category) ? data.category.join(", ") : (data.category as unknown as string)}
             </span>
           </div>
         }

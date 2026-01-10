@@ -22,7 +22,6 @@ interface NewsDetail {
   is_active: boolean
   is_featured: boolean
   is_breaking: boolean
-  fullscreen?: boolean
   priority_score: string
   created_at: string
   author_name: string
@@ -64,11 +63,7 @@ export default function NewsDetailModal({ newsId, token, onClose, onEdit, onDele
         if (!response.ok) throw new Error("Failed to fetch news details")
 
         const data = await response.json()
-        const d = data.data || {}
-        setNews({
-          ...d,
-          category: Array.isArray(d.category) ? d.category : d.category ? [d.category] : [],
-        })
+        setNews(data.data)
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load news details")
       } finally {
@@ -188,15 +183,16 @@ export default function NewsDetailModal({ newsId, token, onClose, onEdit, onDele
                 <div className="flex flex-wrap gap-2">
                   {Array.isArray(news.category) ? (
                     news.category.map((c) => (
-                      <Badge key={c} variant="outline">{c}</Badge>
+                      <Badge key={c} variant="outline">
+                        {c}
+                      </Badge>
                     ))
                   ) : (
-                    <Badge variant="outline">{news.category}</Badge>
+                    <Badge variant="outline">{news.category as unknown as string}</Badge>
                   )}
                   {news.content_type && <Badge variant="outline">{news.content_type.toUpperCase()}</Badge>}
                   {news.is_featured && <Badge className="bg-purple-500">Featured</Badge>}
                   {news.is_breaking && <Badge className="bg-red-500">Breaking</Badge>}
-                  {news.fullscreen && <Badge className="bg-blue-500">Fullscreen</Badge>}
                   {news.is_active && <Badge className="bg-green-500">Active</Badge>}
                 </div>
               </div>

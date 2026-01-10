@@ -8,7 +8,9 @@ const API_BASE = "https://api.clicknbit.in"
 
 interface OverviewStats {
   totalNews: number
+  totalAds: number
   activeNews: number
+  activeAds: number
   featuredNews: number
 }
 
@@ -19,7 +21,9 @@ interface DashboardOverviewProps {
 export default function DashboardOverview({ token }: DashboardOverviewProps) {
   const [stats, setStats] = useState<OverviewStats>({
     totalNews: 0,
+    totalAds: 0,
     activeNews: 0,
+    activeAds: 0,
     featuredNews: 0,
   })
   const [loading, setLoading] = useState(true)
@@ -29,15 +33,23 @@ export default function DashboardOverview({ token }: DashboardOverviewProps) {
     const fetchStats = async () => {
       try {
         setLoading(true)
-        const newsRes = await fetch(`${API_BASE}/api/news?page=1&limit=1`, {
-          headers: { Authorization: `Bearer ${token}` },
-        })
+        const [newsRes, adsRes] = await Promise.all([
+          fetch(`${API_BASE}/api/news?page=1&limit=1`, {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+          fetch(`${API_BASE}/api/advertisements?page=1&limit=1`, {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+        ])
 
         const newsData = await newsRes.json()
+        const adsData = await adsRes.json()
 
         setStats({
           totalNews: newsData.total || 0,
+          totalAds: adsData.total || 0,
           activeNews: newsData.data?.filter((n: any) => n.is_active).length || 0,
+          activeAds: adsData.data?.filter((a: any) => a.is_active).length || 0,
           featuredNews: newsData.data?.filter((n: any) => n.is_featured).length || 0,
         })
       } catch (err) {
@@ -66,6 +78,8 @@ export default function DashboardOverview({ token }: DashboardOverviewProps) {
     { label: "Total News", value: stats.totalNews, color: "bg-blue-50 dark:bg-blue-950" },
     { label: "Active News", value: stats.activeNews, color: "bg-green-50 dark:bg-green-950" },
     { label: "Featured News", value: stats.featuredNews, color: "bg-purple-50 dark:bg-purple-950" },
+    { label: "Total Ads", value: stats.totalAds, color: "bg-orange-50 dark:bg-orange-950" },
+    { label: "Active Ads", value: stats.activeAds, color: "bg-red-50 dark:bg-red-950" },
   ]
 
   return (
@@ -76,7 +90,7 @@ export default function DashboardOverview({ token }: DashboardOverviewProps) {
         </Alert>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {statCards.map((stat) => (
           <Card key={stat.label} className={stat.color}>
             <CardContent className="pt-6">
@@ -96,7 +110,7 @@ export default function DashboardOverview({ token }: DashboardOverviewProps) {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center pb-3 border-b">
               <span className="text-sm">News Coverage</span>
               <div className="flex items-center gap-2">
                 <div className="w-32 bg-muted rounded-full h-2">
@@ -107,6 +121,20 @@ export default function DashboardOverview({ token }: DashboardOverviewProps) {
                 </div>
                 <span className="text-sm font-medium">
                   {stats.activeNews}/{stats.totalNews}
+                </span>
+              </div>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">Ads Coverage</span>
+              <div className="flex items-center gap-2">
+                <div className="w-32 bg-muted rounded-full h-2">
+                  <div
+                    className="bg-orange-500 h-2 rounded-full"
+                    style={{ width: `${stats.totalAds > 0 ? (stats.activeAds / stats.totalAds) * 100 : 0}%` }}
+                  ></div>
+                </div>
+                <span className="text-sm font-medium">
+                  {stats.activeAds}/{stats.totalAds}
                 </span>
               </div>
             </div>

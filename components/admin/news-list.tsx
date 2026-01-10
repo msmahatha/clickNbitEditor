@@ -20,7 +20,6 @@ interface News {
   is_active: boolean
   is_featured: boolean
   is_breaking: boolean
-  fullscreen?: boolean
   is_notified: boolean 
   priority_score: number
   created_at: string
@@ -75,12 +74,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
 
         const data = await response.json()
 
-        setNews(
-          (Array.isArray(data.data) ? data.data : []).map((n: any) => ({
-            ...n,
-            category: Array.isArray(n.category) ? n.category : n.category ? [n.category] : [],
-          }))
-        )
+        setNews(Array.isArray(data.data) ? data.data : [])
         setTotal(data.pagination?.total_items || 0)
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load news")
@@ -166,12 +160,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
         })
         if (!response.ok) throw new Error("Failed to fetch news")
         const data = await response.json()
-        setNews(
-          (Array.isArray(data.data) ? data.data : []).map((n: any) => ({
-            ...n,
-            category: Array.isArray(n.category) ? n.category : n.category ? [n.category] : [],
-          }))
-        )
+        setNews(Array.isArray(data.data) ? data.data : [])
         setTotal(data.pagination?.total_items || 0)
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load news")
@@ -225,17 +214,18 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                       <p className="text-xs text-muted-foreground mt-1">{item.short_description}</p>
                       <div className="flex flex-wrap gap-2 mt-2">
                         {Array.isArray(item.category) ? (
-                        item.category.map((c) => (
-                          <Badge key={c} variant="outline" className="text-xs">
-                            {c}
+                          item.category.map((c) => (
+                            <Badge key={c} variant="outline" className="text-xs">
+                              {c}
+                            </Badge>
+                          ))
+                        ) : (
+                          <Badge variant="outline" className="text-xs">
+                            {item.category as unknown as string}
                           </Badge>
-                        ))
-                      ) : (
-                        <Badge variant="outline" className="text-xs">{item.category}</Badge>
-                      )}
+                        )}
                         {item.is_featured && <Badge className="text-xs bg-purple-500">Featured</Badge>}
                         {item.is_breaking && <Badge className="text-xs bg-red-500">Breaking</Badge>}
-                        {item.fullscreen && <Badge className="text-xs bg-blue-500">Fullscreen</Badge>}
                         {item.is_active && <Badge className="text-xs bg-green-500">Active</Badge>}
                       </div>
                     </div>

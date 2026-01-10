@@ -28,7 +28,7 @@ export default function AdminDashboard({ token, onLogout }: DashboardProps) {
       <header className="border-b bg-card">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">News Admin Panel</h1>
+            <h1 className="text-2xl font-bold">News Editor Panel</h1>
             <p className="text-sm text-muted-foreground">Manage your news</p>
           </div>
           <Button variant="outline" onClick={onLogout}>

@@ -301,9 +301,9 @@
 //   try {
 //     const formData = new FormData();
 //     const isImage = mediaType === "image";
-    
+
 //     formData.append(isImage ? "image" : "video", file);
-    
+
 //     // Assign folder based on media type
 //     if (isImage) {
 //       formData.append("folder", "images/original"); 
@@ -338,7 +338,7 @@
 //   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
 //     const file = e.target.files?.[0]
 //     if (!file) return
-    
+
 //     // Direct upload - no local editor
 //  // Inside media-upload.tsx
 // const uploadFile = async (file: File) => {
@@ -348,9 +348,9 @@
 //   try {
 //     const formData = new FormData();
 //     const isImage = mediaType === "image";
-    
+
 //     formData.append(isImage ? "image" : "video", file);
-    
+
 //     // Assign folder based on media type for initial upload
 //     if (isImage) {
 //       formData.append("folder", "images/original"); 
@@ -365,7 +365,7 @@
 //       headers: { Authorization: `Bearer ${token}` },
 //       body: formData,
 //     });
-    
+
 
 //     if (!response.ok) throw new Error(`Failed to upload ${mediaType}`);
 
@@ -461,7 +461,8 @@ import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Upload, X, Loader2 } from "lucide-react"
 
-const API_BASE = "https://api.clicknbit.in"
+// const API_BASE = "https://api.clicknbit.in"
+const API_BASE = ""
 
 interface MediaUploadProps {
   token: string
@@ -489,14 +490,14 @@ export default function MediaUpload({ token, mediaType, onUploadSuccess, current
     try {
       const formData = new FormData();
       const isImage = mediaType === "image";
-      
+
       formData.append(isImage ? "image" : "video", file);
-      
-      
+
+
       if (isImage) {
-        formData.append("folder", "images/original"); 
+        formData.append("folder", "images/original");
       } else {
-        formData.append("folder", "videos/original"); 
+        formData.append("folder", "videos/original");
       }
 
       const endpoint = isImage ? "/api/upload/image" : "/api/upload/video";
@@ -513,10 +514,10 @@ export default function MediaUpload({ token, mediaType, onUploadSuccess, current
       const uploadedUrl = data.data?.url || data.url || data.data;
 
       if (uploadedUrl) {
-      
+
         console.log("uploadedUrl", uploadedUrl);
         // Triggers the DualCropper in NewsForm without saving to news database yet
-        onUploadSuccess(uploadedUrl, file); 
+        onUploadSuccess(uploadedUrl, file);
         setPreview(uploadedUrl);
       }
     } catch (err) {

@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
-const API_BASE = "https://api.clicknbit.in"
+// const API_BASE = "https://api.clicknbit.in"
+const API_BASE = ""
 
 interface LoginFormProps {
   onLoginSuccess: (token: string) => void

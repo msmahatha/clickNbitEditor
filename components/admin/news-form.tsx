@@ -641,7 +641,7 @@
 // // // // // // import MediaUpload from "./media-upload"
 // // // // // // import ContentPreviewModal from "./content-preview-modal"
 
-// // // // // // const API_BASE = "https://api.clicknbit.in"
+// // // // // // const API_BASE = ""
 
 // // // // // // interface NewsFormProps {
 // // // // // //   token: string
@@ -5014,7 +5014,8 @@ const getDistrictFromCoords = (lat: any, lng: any, geoPoint?: string) => {
   return matched ? matched.name : "Other";
 };
 
-const API_BASE = "https://api.clicknbit.in"
+// const API_BASE = "https://api.clicknbit.in"
+const API_BASE = ""
 
 interface NewsFormProps {
   token: string

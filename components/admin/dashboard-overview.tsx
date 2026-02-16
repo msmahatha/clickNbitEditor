@@ -4,7 +4,8 @@ import { useEffect, useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
-const API_BASE = "https://api.clicknbit.in"
+// const API_BASE = "https://api.clicknbit.in"
+const API_BASE = ""
 
 interface OverviewStats {
   totalNews: number

@@ -7,10 +7,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Bell, Loader2, CheckCircle2, XCircle } from "lucide-react" 
+import { Bell, Loader2, CheckCircle2, XCircle } from "lucide-react"
 import NewsDetailModal from "./news-detail-modal"
 
-const API_BASE = "https://api.clicknbit.in"
+// const API_BASE = "https://api.clicknbit.in"
+const API_BASE = ""
 
 interface News {
   id: string
@@ -20,7 +21,7 @@ interface News {
   is_active: boolean
   is_featured: boolean
   is_breaking: boolean
-  is_notified: boolean 
+  is_notified: boolean
   priority_score: number
   created_at: string
   view_count: string
@@ -42,7 +43,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
   const [selectedNewsId, setSelectedNewsId] = useState<string | null>(null)
-   
+
   // --- Notification State ---
   const [isNotifyOpen, setIsNotifyOpen] = useState(false)
   const [sendingNotify, setSendingNotify] = useState(false)
@@ -92,7 +93,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
 
   // --- Notification Handlers ---
   const handleNotifyClick = (e: React.MouseEvent, item: News) => {
-    e.stopPropagation() 
+    e.stopPropagation()
     setNotifyData({
       news_id: item.id,
       title: item.title
@@ -114,7 +115,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
       setSendingNotify(true)
       const response = await fetch(`${API_BASE}/api/news/send-notification`, {
         method: "POST",
-        headers: { 
+        headers: {
           "Authorization": `Bearer ${token}`,
           "Content-Type": "application/json"
         },
@@ -128,10 +129,10 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
 
       // Success
       alert("Notification sent successfully!")
-      
+
       // Update local state to reflect that this item is now notified (showing green tick immediately)
-      setNews((prevNews) => 
-        prevNews.map((item) => 
+      setNews((prevNews) =>
+        prevNews.map((item) =>
           item.id === notifyData.news_id ? { ...item, is_notified: true } : item
         )
       )
@@ -230,27 +231,27 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                       </div>
                     </div>
                     <div className="text-right space-y-1">
-                      
+
                       {/* --- Notification Section --- */}
                       <div className="flex justify-end items-center gap-2 mb-2">
-                         <Button 
-                           variant="outline" 
-                           size="sm" 
-                           className="h-7 px-2 text-xs gap-1"
-                           onClick={(e) => handleNotifyClick(e, item)}
-                         >
-                            <Bell className="h-3 w-3" /> Notify
-                         </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-7 px-2 text-xs gap-1"
+                          onClick={(e) => handleNotifyClick(e, item)}
+                        >
+                          <Bell className="h-3 w-3" /> Notify
+                        </Button>
 
-                         {item.is_notified ? (
-                           <div title="Notification Sent">
-                             <CheckCircle2 className="h-5 w-5 text-green-600" />
-                           </div>
-                         ) : (
-                           <div title="Not Notified">
-                             <XCircle className="h-5 w-5 text-red-500 opacity-60" />
-                           </div>
-                         )}
+                        {item.is_notified ? (
+                          <div title="Notification Sent">
+                            <CheckCircle2 className="h-5 w-5 text-green-600" />
+                          </div>
+                        ) : (
+                          <div title="Not Notified">
+                            <XCircle className="h-5 w-5 text-red-500 opacity-60" />
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex gap-4 justify-end text-xs">
@@ -327,26 +328,26 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="notify-title">Title</Label>
-                <Input 
-                  id="notify-title" 
+                <Input
+                  id="notify-title"
                   value={notifyData.title}
-                  onChange={(e) => setNotifyData({...notifyData, title: e.target.value})}
+                  onChange={(e) => setNotifyData({ ...notifyData, title: e.target.value })}
                   placeholder="Notification Title"
                 />
               </div>
-              
+
               {/* Short Description Field Removed */}
-               
+
               <div className="flex justify-end gap-3 mt-4">
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   onClick={closeNotifyModal}
                   disabled={sendingNotify}
                 >
                   Cancel
                 </Button>
-                <Button 
-                  onClick={sendNotification} 
+                <Button
+                  onClick={sendNotification}
                   disabled={sendingNotify || !notifyData.title}
                 >
                   {sendingNotify ? (

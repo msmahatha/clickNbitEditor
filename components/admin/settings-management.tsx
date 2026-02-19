@@ -12,13 +12,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 const API_BASE = ""
 
 interface NewsType {
-  id: number
+  type_id: number
   name: string
   description: string
 }
 
 interface AdFormat {
-  id: number
+  format_id: number
   name: string
   description: string
 }
@@ -160,7 +160,7 @@ export default function SettingsManagement({ token }: SettingsManagementProps) {
           <CardContent className="space-y-4">
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {newsTypes.map((type) => (
-                <div key={type.id} className="border rounded-lg p-3 bg-muted/50">
+                <div key={type.type_id} className="border rounded-lg p-3 bg-muted/50">
                   <p className="font-medium text-sm">{type.name}</p>
                   <p className="text-xs text-muted-foreground">{type.description}</p>
                 </div>
@@ -196,7 +196,7 @@ export default function SettingsManagement({ token }: SettingsManagementProps) {
           <CardContent className="space-y-4">
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {adFormats.map((format) => (
-                <div key={format.id} className="border rounded-lg p-3 bg-muted/50">
+                <div key={format.format_id} className="border rounded-lg p-3 bg-muted/50">
                   <p className="font-medium text-sm">{format.name}</p>
                   <p className="text-xs text-muted-foreground">{format.description}</p>
                 </div>

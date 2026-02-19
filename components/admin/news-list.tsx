@@ -14,7 +14,7 @@ import NewsDetailModal from "./news-detail-modal"
 const API_BASE = ""
 
 interface News {
-  id: string
+  news_id: number
   title: string
   short_description: string
   category: string[]
@@ -95,7 +95,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
   const handleNotifyClick = (e: React.MouseEvent, item: News) => {
     e.stopPropagation()
     setNotifyData({
-      news_id: item.id,
+      news_id: item.news_id.toString(),
       title: item.title
     })
     setIsNotifyOpen(true)
@@ -133,7 +133,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
       // Update local state to reflect that this item is now notified (showing green tick immediately)
       setNews((prevNews) =>
         prevNews.map((item) =>
-          item.id === notifyData.news_id ? { ...item, is_notified: true } : item
+          item.news_id.toString() === notifyData.news_id ? { ...item, is_notified: true } : item
         )
       )
 
@@ -205,9 +205,9 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
             <div className="space-y-3">
               {news.map((item) => (
                 <div
-                  key={item.id}
+                  key={item.news_id}
                   className="border rounded-lg p-4 hover:bg-muted/50 transition-colors cursor-pointer"
-                  onClick={() => handleNewsClick(item.id)}
+                  onClick={() => handleNewsClick(item.news_id.toString())}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div className="flex-1">

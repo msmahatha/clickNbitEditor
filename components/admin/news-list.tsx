@@ -76,7 +76,9 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
         const data = await response.json()
 
         setNews(Array.isArray(data.data) ? data.data : [])
-        setTotal(data.pagination?.total_items || 0)
+        // Fallback to data.pagination.total if total_items is missing/zero (due to api counting only page limit)
+        // If data.pagination is missing, default to 0
+        setTotal(data.pagination?.total_items || data.pagination?.total || 0)
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load news")
       } finally {
@@ -162,7 +164,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
         if (!response.ok) throw new Error("Failed to fetch news")
         const data = await response.json()
         setNews(Array.isArray(data.data) ? data.data : [])
-        setTotal(data.pagination?.total_items || 0)
+        setTotal(data.pagination?.total_items || data.pagination?.total || 0)
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load news")
       } finally {
@@ -203,11 +205,11 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
             </div>
           ) : (
             <div className="space-y-3">
-              {news.map((item) => (
+              {news.map((item, index) => (
                 <div
-                  key={item.news_id}
+                  key={item.news_id || index}
                   className="border rounded-lg p-4 hover:bg-muted/50 transition-colors cursor-pointer"
-                  onClick={() => handleNewsClick(item.news_id.toString())}
+                  onClick={() => handleNewsClick((item.news_id || index).toString())}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div className="flex-1">
@@ -277,10 +279,11 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
             </div>
           )}
 
-          {total > limit && (
+          {/* Always show pagination if total > limit OR if we have exactly 'limit' items (implies there might be more) OR we are on a page > 1 */}
+          {(total > limit || news.length === limit || page > 1) && (
             <div className="flex items-center justify-between mt-6 pt-4 border-t">
               <p className="text-sm text-muted-foreground">
-                Page {page} of {Math.ceil(total / limit)}
+                Page {page} {total > limit ? `of ${Math.ceil(total / limit)}` : ""}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -295,7 +298,7 @@ export default function NewsList({ token, searchQuery, refreshTrigger, onEdit }:
                   variant="outline"
                   size="sm"
                   onClick={() => setPage((p) => p + 1)}
-                  disabled={page >= Math.ceil(total / limit)}
+                  disabled={total > limit ? page >= Math.ceil(total / limit) : news.length < limit}
                 >
                   Next
                 </Button>

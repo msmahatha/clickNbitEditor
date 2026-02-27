@@ -80,7 +80,7 @@ export default function Top10Management({ token }: Top10ManagementProps) {
     const fetchRecentNews = async () => {
         setLoadingRecent(true)
         try {
-            const res = await fetch(`${API_BASE}/api/news?limit=20`, {
+            const res = await fetch(`${API_BASE}/api/news?limit=1000`, {
                 headers: { Authorization: `Bearer ${token}` }
             })
             const data = await res.json()
@@ -103,7 +103,7 @@ export default function Top10Management({ token }: Top10ManagementProps) {
 
         setSearching(true)
         try {
-            const res = await fetch(`${API_BASE}/api/news/search-news?q=${encodeURIComponent(query)}&limit=10`, {
+            const res = await fetch(`${API_BASE}/api/news/search-news?q=${encodeURIComponent(query)}&limit=100`, {
                 headers: { Authorization: `Bearer ${token}` }
             })
             const data = await res.json()

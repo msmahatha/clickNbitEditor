@@ -10520,7 +10520,9 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                         }
                         const data = await response.json();
                         setNews(Array.isArray(data.data) ? data.data : []);
-                        setTotal(data.pagination?.total_items || 0);
+                        // Fallback to data.pagination.total if total_items is missing/zero (due to api counting only page limit)
+                        // If data.pagination is missing, default to 0
+                        setTotal(data.pagination?.total_items || data.pagination?.total || 0);
                     } catch (err) {
                         setError(err instanceof Error ? err.message : "Failed to load news");
                     } finally{
@@ -10607,7 +10609,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                 if (!response.ok) throw new Error("Failed to fetch news");
                 const data = await response.json();
                 setNews(Array.isArray(data.data) ? data.data : []);
-                setTotal(data.pagination?.total_items || 0);
+                setTotal(data.pagination?.total_items || data.pagination?.total || 0);
             } catch (err) {
                 setError(err instanceof Error ? err.message : "Failed to load news");
             } finally{
@@ -10626,7 +10628,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                         className: "animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-2"
                     }, void 0, false, {
                         fileName: "[project]/components/admin/news-list.tsx",
-                        lineNumber: 179,
+                        lineNumber: 181,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10634,18 +10636,18 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                         children: "Loading news..."
                     }, void 0, false, {
                         fileName: "[project]/components/admin/news-list.tsx",
-                        lineNumber: 180,
+                        lineNumber: 182,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/admin/news-list.tsx",
-                lineNumber: 178,
+                lineNumber: 180,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/admin/news-list.tsx",
-            lineNumber: 177,
+            lineNumber: 179,
             columnNumber: 7
         }, this);
     }
@@ -10658,12 +10660,12 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                     children: error
                 }, void 0, false, {
                     fileName: "[project]/components/admin/news-list.tsx",
-                    lineNumber: 190,
+                    lineNumber: 192,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/admin/news-list.tsx",
-                lineNumber: 189,
+                lineNumber: 191,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
@@ -10674,7 +10676,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                 children: "News Articles"
                             }, void 0, false, {
                                 fileName: "[project]/components/admin/news-list.tsx",
-                                lineNumber: 196,
+                                lineNumber: 198,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -10685,13 +10687,13 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/admin/news-list.tsx",
-                                lineNumber: 197,
+                                lineNumber: 199,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/admin/news-list.tsx",
-                        lineNumber: 195,
+                        lineNumber: 197,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -10703,18 +10705,18 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                     children: "No news articles found"
                                 }, void 0, false, {
                                     fileName: "[project]/components/admin/news-list.tsx",
-                                    lineNumber: 202,
+                                    lineNumber: 204,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/admin/news-list.tsx",
-                                lineNumber: 201,
+                                lineNumber: 203,
                                 columnNumber: 13
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "space-y-3",
-                                children: news.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                children: news.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "border rounded-lg p-4 hover:bg-muted/50 transition-colors cursor-pointer",
-                                        onClick: ()=>handleNewsClick(item.news_id.toString()),
+                                        onClick: ()=>handleNewsClick((item.news_id || index).toString()),
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2",
                                             children: [
@@ -10726,7 +10728,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                             children: item.title
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 214,
+                                                            lineNumber: 216,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10734,7 +10736,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                             children: item.short_description
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 215,
+                                                            lineNumber: 217,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -10746,7 +10748,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                         children: c
                                                                     }, c, false, {
                                                                         fileName: "[project]/components/admin/news-list.tsx",
-                                                                        lineNumber: 219,
+                                                                        lineNumber: 221,
                                                                         columnNumber: 29
                                                                     }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
                                                                     variant: "outline",
@@ -10754,7 +10756,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                     children: item.category
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 224,
+                                                                    lineNumber: 226,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 item.is_featured && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -10762,7 +10764,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                     children: "Featured"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 228,
+                                                                    lineNumber: 230,
                                                                     columnNumber: 46
                                                                 }, this),
                                                                 item.is_breaking && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -10770,7 +10772,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                     children: "Breaking"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 229,
+                                                                    lineNumber: 231,
                                                                     columnNumber: 46
                                                                 }, this),
                                                                 item.is_active && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -10778,19 +10780,19 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                     children: "Active"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 230,
+                                                                    lineNumber: 232,
                                                                     columnNumber: 44
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 216,
+                                                            lineNumber: 218,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                    lineNumber: 213,
+                                                    lineNumber: 215,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -10809,14 +10811,14 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             className: "h-3 w-3"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 243,
+                                                                            lineNumber: 245,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         " Notify"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 237,
+                                                                    lineNumber: 239,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 item.is_notified ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -10825,12 +10827,12 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                         className: "h-5 w-5 text-green-600"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/admin/news-list.tsx",
-                                                                        lineNumber: 248,
+                                                                        lineNumber: 250,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 247,
+                                                                    lineNumber: 249,
                                                                     columnNumber: 27
                                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     title: "Not Notified",
@@ -10838,18 +10840,18 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                         className: "h-5 w-5 text-red-500 opacity-60"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/admin/news-list.tsx",
-                                                                        lineNumber: 252,
+                                                                        lineNumber: 254,
                                                                         columnNumber: 29
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 251,
+                                                                    lineNumber: 253,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 236,
+                                                            lineNumber: 238,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -10862,7 +10864,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             children: "Views"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 259,
+                                                                            lineNumber: 261,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10870,13 +10872,13 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             children: item.view_count
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 260,
+                                                                            lineNumber: 262,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 258,
+                                                                    lineNumber: 260,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -10886,7 +10888,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             children: "Likes"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 263,
+                                                                            lineNumber: 265,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10894,13 +10896,13 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             children: item.like_count
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 264,
+                                                                            lineNumber: 266,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 262,
+                                                                    lineNumber: 264,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -10910,7 +10912,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             children: "Comments"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 267,
+                                                                            lineNumber: 269,
                                                                             columnNumber: 27
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10918,19 +10920,19 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                                             children: item.comment_count
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                                            lineNumber: 268,
+                                                                            lineNumber: 270,
                                                                             columnNumber: 27
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                                    lineNumber: 266,
+                                                                    lineNumber: 268,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 257,
+                                                            lineNumber: 259,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10941,7 +10943,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 271,
+                                                            lineNumber: 273,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10949,32 +10951,32 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                             children: new Date(item.created_at).toLocaleDateString()
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/admin/news-list.tsx",
-                                                            lineNumber: 272,
+                                                            lineNumber: 274,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/admin/news-list.tsx",
-                                                    lineNumber: 233,
+                                                    lineNumber: 235,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/admin/news-list.tsx",
-                                            lineNumber: 212,
+                                            lineNumber: 214,
                                             columnNumber: 19
                                         }, this)
-                                    }, item.news_id, false, {
+                                    }, item.news_id || index, false, {
                                         fileName: "[project]/components/admin/news-list.tsx",
-                                        lineNumber: 207,
+                                        lineNumber: 209,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/components/admin/news-list.tsx",
-                                lineNumber: 205,
+                                lineNumber: 207,
                                 columnNumber: 13
                             }, this),
-                            total > limit && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            (total > limit || news.length === limit || page > 1) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex items-center justify-between mt-6 pt-4 border-t",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -10982,12 +10984,12 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                         children: [
                                             "Page ",
                                             page,
-                                            " of ",
-                                            Math.ceil(total / limit)
+                                            " ",
+                                            total > limit ? `of ${Math.ceil(total / limit)}` : ""
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/admin/news-list.tsx",
-                                        lineNumber: 282,
+                                        lineNumber: 285,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -11001,42 +11003,42 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                 children: "Previous"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/admin/news-list.tsx",
-                                                lineNumber: 286,
+                                                lineNumber: 289,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
                                                 variant: "outline",
                                                 size: "sm",
                                                 onClick: ()=>setPage((p)=>p + 1),
-                                                disabled: page >= Math.ceil(total / limit),
+                                                disabled: total > limit ? page >= Math.ceil(total / limit) : news.length < limit,
                                                 children: "Next"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/admin/news-list.tsx",
-                                                lineNumber: 294,
+                                                lineNumber: 297,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/admin/news-list.tsx",
-                                        lineNumber: 285,
+                                        lineNumber: 288,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/admin/news-list.tsx",
-                                lineNumber: 281,
+                                lineNumber: 284,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/admin/news-list.tsx",
-                        lineNumber: 199,
+                        lineNumber: 201,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/admin/news-list.tsx",
-                lineNumber: 194,
+                lineNumber: 196,
                 columnNumber: 7
             }, this),
             selectedNewsId && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$news$2d$detail$2d$modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -11047,7 +11049,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                 onDelete: handleDelete
             }, void 0, false, {
                 fileName: "[project]/components/admin/news-list.tsx",
-                lineNumber: 309,
+                lineNumber: 312,
                 columnNumber: 9
             }, this),
             isNotifyOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -11061,20 +11063,20 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                     children: "Send Notification"
                                 }, void 0, false, {
                                     fileName: "[project]/components/admin/news-list.tsx",
-                                    lineNumber: 323,
+                                    lineNumber: 326,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
                                     children: "Confirm the title for the push notification."
                                 }, void 0, false, {
                                     fileName: "[project]/components/admin/news-list.tsx",
-                                    lineNumber: 324,
+                                    lineNumber: 327,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/admin/news-list.tsx",
-                            lineNumber: 322,
+                            lineNumber: 325,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -11088,7 +11090,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                             children: "Title"
                                         }, void 0, false, {
                                             fileName: "[project]/components/admin/news-list.tsx",
-                                            lineNumber: 330,
+                                            lineNumber: 333,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -11101,13 +11103,13 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                             placeholder: "Notification Title"
                                         }, void 0, false, {
                                             fileName: "[project]/components/admin/news-list.tsx",
-                                            lineNumber: 331,
+                                            lineNumber: 334,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/admin/news-list.tsx",
-                                    lineNumber: 329,
+                                    lineNumber: 332,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -11120,7 +11122,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                             children: "Cancel"
                                         }, void 0, false, {
                                             fileName: "[project]/components/admin/news-list.tsx",
-                                            lineNumber: 342,
+                                            lineNumber: 345,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -11132,7 +11134,7 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                                         className: "mr-2 h-4 w-4 animate-spin"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/admin/news-list.tsx",
-                                                        lineNumber: 355,
+                                                        lineNumber: 358,
                                                         columnNumber: 23
                                                     }, this),
                                                     " Sending..."
@@ -11140,36 +11142,36 @@ function NewsList({ token, searchQuery, refreshTrigger, onEdit }) {
                                             }, void 0, true) : "Send"
                                         }, void 0, false, {
                                             fileName: "[project]/components/admin/news-list.tsx",
-                                            lineNumber: 349,
+                                            lineNumber: 352,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/admin/news-list.tsx",
-                                    lineNumber: 341,
+                                    lineNumber: 344,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/admin/news-list.tsx",
-                            lineNumber: 328,
+                            lineNumber: 331,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/admin/news-list.tsx",
-                    lineNumber: 321,
+                    lineNumber: 324,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/admin/news-list.tsx",
-                lineNumber: 320,
+                lineNumber: 323,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/admin/news-list.tsx",
-        lineNumber: 187,
+        lineNumber: 189,
         columnNumber: 5
     }, this);
 }
@@ -11267,7 +11269,7 @@ function Top10Management({ token }) {
     const fetchRecentNews = async ()=>{
         setLoadingRecent(true);
         try {
-            const res = await fetch(`${API_BASE}/api/news?limit=20`, {
+            const res = await fetch(`${API_BASE}/api/news?limit=1000`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -11290,7 +11292,7 @@ function Top10Management({ token }) {
         }
         setSearching(true);
         try {
-            const res = await fetch(`${API_BASE}/api/news/search-news?q=${encodeURIComponent(query)}&limit=10`, {
+            const res = await fetch(`${API_BASE}/api/news/search-news?q=${encodeURIComponent(query)}&limit=100`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
